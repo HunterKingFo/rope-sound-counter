@@ -11,21 +11,52 @@ export class PeakGate{
     this.last=t;return true;
   }
 }
-export class Round{
- constructor(seconds){this.seconds=seconds;this.armedAt=null;this.started=null;this.count=0;this.pending=[]}
- impact(t){
-   if(this.started!==null){if(t<this.started+this.seconds)this.count++;return}
-   const prev=this.pending.at(-1);
-   if(prev!==undefined&&t-prev<.20)return;
-   if(prev!==undefined&&t-prev>1.40)this.pending=[];
-   this.pending.push(t);
-   if(this.pending.length>=3){
-     const [a,b,c]=this.pending.slice(-3);
-     if(Math.max(b-a,c-b)>2.5*Math.min(b-a,c-b)){this.pending=this.pending.slice(-2);return}
-     this.started=a;this.count=3;
-   }
- }
- remaining(t){return this.started===null?this.seconds:Math.max(0,this.seconds-(t-this.started))}
+// Seconds. A rope strike and the following footfall can both pass PeakGate.
+const MIN_BEAT = 0.26, MAX_BEAT = 1.40, EPS = 1e-6;
+export class Round {
+  constructor(seconds) {
+    this.seconds = seconds;
+    this.started = null;
+    this.count = 0;
+    this.pending = [];
+    this.period = null;
+    this.last = -Infinity;
+  }
+  impact(t) {
+    if (!Number.isFinite(t) || (this.started !== null && t >= this.started + this.seconds)) return;
+    const gap = t - this.last;
+    if (gap < MIN_BEAT - EPS) return;
+
+    if (this.period !== null) {
+      // Ignore an early second peak without moving the expected next beat.
+      if (gap < this.period * 0.65 - EPS) return;
+      if (gap <= Math.min(MAX_BEAT, this.period * 1.5) + EPS) {
+        this.period += 0.35 * (gap - this.period);
+        this.last = t;
+        this.count++;
+        return;
+      }
+      // Lost cadence: confirm the next run, never infer jumps across the gap.
+      this.period = null;
+    }
+
+    if (gap > MAX_BEAT + EPS) this.pending = [];
+    this.last = t;
+    this.pending.push(t);
+    if (this.pending.length < 3) return;
+    const [a, b, c] = this.pending;
+    if (Math.max(b - a, c - b) > 1.6 * Math.min(b - a, c - b) + EPS) {
+      this.pending.shift();
+      return;
+    }
+    this.started ??= a;
+    this.period = (c - a) / 2;
+    this.count += 3;
+    this.pending = [];
+  }
+  remaining(t) {
+    return this.started === null ? this.seconds : Math.max(0, this.seconds - (t - this.started));
+  }
 }
 export function calibration(noise,jumps){
  const pct=(a,p)=>[...a].sort((x,y)=>x-y)[Math.floor((a.length-1)*p)];
