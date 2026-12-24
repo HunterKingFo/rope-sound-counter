@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#112625"><title>RopeLab 5.0 · 跳繩計數</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#112625"><title>RopeLab 5.2 · 跳繩計數</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#102522;color:#f2fbec;font:16px/1.5 system-ui,sans-serif}main{max-width:620px;margin:auto;padding:22px 16px 34px}.eyebrow{color:#b5e46a;font-weight:700;font-size:14px;letter-spacing:.12em}h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:8px 0 12px}h2{font-size:20px;margin:0 0 8px}p{margin:6px 0 14px;color:#c7d6c8}.card{background:#19332d;border:1px solid #33554a;border-radius:22px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{padding:12px;border-radius:15px;background:#122920}.metric strong{display:block;font-size:clamp(32px,9vw,56px);font-variant-numeric:tabular-nums;line-height:1.05;color:#cef28c}.metric span,small{font-size:14px;color:#c7d6c8}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}button{font:inherit;color:inherit;background:#24483d;border:1px solid #456b5a;border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer}button:disabled{opacity:.48;cursor:default}.active,.primary{background:#b9eb75;color:#122920;font-weight:750;border-color:#b9eb75}.primary{flex:1}.state{min-height:3em;margin-bottom:0}.meter{position:relative;background:#102522;border-radius:6px;height:13px;margin:9px 0}.meter div{height:100%;background:#93cb58;border-radius:6px;width:0}.meter i{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ffd499}input[type=range]{width:100%;accent-color:#b9eb75}.line{display:flex;justify-content:space-between;gap:8px}a{color:#b9eb75}.warning{color:#ffcf9f}footer{margin-top:18px;color:#c7d6c8;font-size:14px}button:focus-visible,input:focus-visible{outline:3px solid #ffd499;outline-offset:3px}[hidden]{display:none!important}
 .low-option{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:700;cursor:pointer}.low-option input{width:21px;height:21px;margin:0;accent-color:#b9eb75}.low-option:has(:disabled){opacity:.6;cursor:default}.meter-note{font-size:14px;margin-bottom:4px}.line{flex-wrap:wrap}
@@ -12,9 +12,9 @@
 #offline{margin-top:14px;border-radius:18px;overflow:hidden}
 #setup .line{margin-top:8px}
 @media(max-width:400px){main{padding:15px 10px}.card{padding:12px}#times button{flex:1;padding:7px 3px}}
-</style></head><body><main><header><div class="eyebrow">ROPELAB　/　5.0</div><h1>跳繩計數</h1><p>在裝置上分析，影音不上傳。</p><a style="color:#b5e46a" href="./RopeLab4.2.html">切換至 4.2 輕量版</a></header>
+</style></head><body><main><header><div class="eyebrow">ROPELAB　/　5.2</div><h1>跳繩計數</h1><p>在裝置上分析，影音不上傳。</p><a style="color:#b5e46a" href="./RopeLab4.2.html">切換至 4.2 輕量版</a></header>
 <nav id="tabs" aria-label="計數模式"><button data-mode="audio">即時聽音</button><button data-mode="fusion">即時影音</button><button data-mode="file">匯入影片</button></nav>
-<section class="card" id="posePanel"><label><input id="poseEnable" type="checkbox" checked> 骨架輔助 · MediaPipe Lite</label><p id="poseState" role="status">即時影音與匯入影音可用。請點選頭頂並讓肩膀、髖部入鏡。裝置較慢時可關閉。</p></section>
+<section class="card" id="posePanel"><label><input id="poseEnable" type="checkbox" checked> 骨架輔助 · MediaPipe Lite</label><p id="poseState" role="status">跑步跳與雙腳跳均可用。限單人，請讓雙腳入鏡。請點選頭頂並讓肩膀、髖部入鏡。裝置較慢時可關閉。</p></section>
 <div id="offline" hidden></div>
 <div id="live">
 <section class="card"><h2>練習計時</h2><div class="row" id="times" aria-label="時間"><button class="active" data-seconds="60" aria-pressed="true">1 分鐘</button><button data-seconds="180" aria-pressed="false">3 分鐘</button><button data-seconds="300" aria-pressed="false">5 分鐘</button></div>
@@ -49,7 +49,7 @@
 <section id=compare hidden><strong>同一片段 · 即時節奏規則對照</strong>
 <p id=diff></p><div id=skipped class=row></div>
 <p id=minute></p><small>以目前標記重算，連續三下確認後回溯第一下。點時間可核對未通過節奏規則的標記。上方總數與 CSV 保留所有目前標記。</small></section>
-<section id=review hidden><strong>建議回看</strong> <small id=reviewCount></small><p>點選首尾、停頓前後或偵測不一致的時間，再按「目前位置補計／取消」修正。這些時間不一定有誤。</p><div class=row id=flags></div></section><section><div class=row><strong>節奏與分段</strong><button id=csv disabled>匯出 CSV</button></div>
+<section id=review hidden><strong>建議回看</strong> <small id=reviewCount></small><p>疑似絆繩的單獨聲響預設不計。點選聲音補計、首尾、停頓前後或偵測不一致的時間，再按「目前位置補計／取消」修正。這些時間不一定有誤。</p><div class=row id=flags></div></section><section><div class=row><strong>節奏與分段</strong><button id=csv disabled>匯出 CSV</button></div>
 <canvas id=plot width=1200 height=260></canvas><div id=bars></div>
 <p id=note>分析後可點波形或分段回看。橘點代表偵測到的跳躍，音量門檻以虛線表示。</p>
 <div class=row><button id=prev>上一下</button><strong id=clock>0.00 秒</strong><button id=next>下一下</button></div><br><div class=row><button id=edit disabled>目前位置補計／取消</button><button id=reset disabled>還原自動計數</button></div>
@@ -176,7 +176,7 @@ function audioMix(data,start,end,lo,hi){
  return [t,d]
 }
 // Local reference from the loudest 3% of a four-second neighbourhood.
-function adaptive(t,head,body,A,gap,amp,pose=[]){
+function adaptive(t,head,body,A,gap,amp,pose=[],started=false){
  const [at,av]=A, levels=new Map()
  let lo=0,hi=0
  const norm=av.map((v,i)=>{
@@ -203,7 +203,37 @@ function adaptive(t,head,body,A,gap,amp,pose=[]){
  const stable=shifts.length>=4&&median(shifts.map(v=>Math.abs(v-mid)))<.046
  const offset=stable?clamp(mid,-.09,.09):0
  const result=merge(t.map(v=>v+offset),head,body,[at,norm],gap,amp,-45,jointPeaks(pose,gap,amp,offset))
- result.sync=(stable?'影像校正 '+Math.round(offset*1000)+' ms':'同步樣本不足，保留原時間')+' · 動態門檻 '+Math.round(median([...levels.values()])??-45)+' dBFS'
+ // Only accept a clear train of impacts when visual beats are missing.
+ const steps=alternate(pose)
+ const strong=peaks(at,norm,11,gap,.14).filter(i=>norm[i]>=-45&&av[i]>-68).map(i=>at[i])
+ const uncertain=[],extras=new Set(),confirmed=result.hits[2]??Infinity
+ for(let i=2;i<strong.length;i++){
+   const [a,b,c]=strong.slice(i-2,i+1)
+   if(Math.max(b-a,c-b)>.58||Math.abs((b-a)-(c-b))>.075)continue
+   for(const u of [a,b,c]){
+     if(result.hits.some(h=>Math.abs(h-u)<gap))continue
+     const nearby=arr=>arr.some(z=>Math.abs(z-u)<.65)
+     if((nearby(result.top)||nearby(result.joints))&&!nearby(steps))continue
+     if(!nearby(result.hits)&&!nearby(steps)&&!nearby(result.body)){
+       if(!started&&u<confirmed)continue
+       if(pose.some(p=>Math.abs(p[0]-u)<.24))continue
+     }
+     // A final sound alone can be the rope hitting a shoe.
+     if(u===c && at.at(-1)-u>.6 && !(Math.abs(strong[i+1]-u-(c-b))<=.075) &&
+        pose.some(p=>Math.abs(p[0]-u)<.16) && !result.joints.some(z=>Math.abs(z-u+.07)<.12)){
+       uncertain.push(u);continue
+     }
+     result.hits.push(u);extras.add(u)
+   }
+ }
+ result.hits.sort((a,b)=>a-b)
+ result.check=[...new Set([...result.check,...extras])].sort((a,b)=>a-b)
+ result.extra=extras.size
+ result.pause=result.hits.filter((u,i)=>result.hits[i+1]-u>.85)
+ result.fallback=extras
+ result.uncertain=uncertain.filter(u=>!result.hits.some(h=>Math.abs(h-u)<gap))
+ result.check=[...new Set([...result.uncertain,...result.pause,...result.check])]
+ result.sync=(steps.length>=4?'左右腳交替 · ':'')+(extras.size?'聲音補計 '+extras.size+' 下 · ':'')+(stable?'影像校正 '+Math.round(offset*1000)+' ms':'同步樣本不足，保留原時間')+' · 動態門檻 '+Math.round(median([...levels.values()])??-45)+' dBFS'
  return result
 }
 function merge(t,head,bodySignal,[at,av],gap,amp,db,joints=[]){
@@ -218,7 +248,7 @@ function merge(t,head,bodySignal,[at,av],gap,amp,db,joints=[]){
  let period=median(periods)||.36
  for(let i of ai){
  let a=at[i],b=near(body,a-.07,.12),h=near(top,a-.07,.12)
- let first=a<.18&&near(top,a+period-.07,.12)
+ let first=a<.18&&near(top,a+period-.07,.12)&&near(audio,a+period,period*.25)
  const joint=near(joints,a-.07,.105)
  if(!b&&!h&&!first&&!(joint&&primary.has(i)&&av[i]>=db))continue
  let score=(joint?1.5:0)+(primary.has(i)?2.5:0)+(b?2:0)+(h?2:0)+(first?2:0)+Math.min(1,(av[i]-db+12)/25)
@@ -288,23 +318,37 @@ t.push(i/24000);d.push(10*Math.log10(1e-12+s/240))}
 return [t,d]
 }
 class Fusion {
- constructor(round){this.round=round;this.pose=[];this.t=[];this.head=[];this.body=[];this.at=[];this.av=[];this.last=-Infinity;this.until=-Infinity;this.next=0;this.state={}}
+ constructor(round){this.history={t:[],h:[],b:[],a:[],v:[],p:[]};this.round=round;this.pose=[];this.t=[];this.head=[];this.body=[];this.at=[];this.av=[];this.last=-Infinity;this.until=-Infinity;this.next=0;this.state={}}
  frame(t,a,w,h,x,y){
    if(t<0||t<=this.t.at(-1))return [x,y]
-   const [cx,cy]=track(a,w,h,x,y)
+   const [cx,cy]=recover(this.pose,t,w,...track(a,w,h,x,y))
    while(this.pose.length&&this.pose[0][0]<t-4)this.pose.shift();this.t.push(t);this.head.push(-cy);this.body.push(torso(a,w,h,cx,cy,this.state))
+   const z=this.history
+   if(z){z.t.push(t);z.h.push(-cy);z.b.push(this.body.at(-1))
+     const p=this.pose.at(-1);if(p&&p!==z.p.at(-1))z.p.push(p)
+   }
    while(this.t[0]<t-4){this.t.shift();this.head.shift();this.body.shift()}
    return [cx,cy]
  }
  audio(t,db){
+   if(this.history){
+     if(this.round.started===null&&t>30)this.history=null
+     else{this.history.a.push(t);this.history.v.push(db)}
+   }
    this.at.push(t);this.av.push(db)
    while(this.at[0]<t-4){this.at.shift();this.av.shift()}
    if(t>=this.next){this.next=t+.06;this.update(t-.46)}
  }
+ finalCount(){
+   const z=this.history,r=this.round
+   if(!z||r.started===null||z.t.length<5||z.a.length<8)return r.count
+   const m=adaptive(z.t,z.h,z.b,[z.a,z.v],.24,5,z.p)
+   return m.hits.filter(t=>t>=r.started-.005&&t<r.started+r.seconds).length
+ }
  update(cut){
-   if(this.t.length<5||this.at.length<8)return
-   const {hits,sync}=adaptive(this.t,this.head,this.body,[this.at,this.av],.24,5,this.pose)
-   this.sync=sync
+   if(this.t.length<5||this.at.length<8||this.at.at(-1)<2)return
+   const {hits,sync}=adaptive(this.t,this.head,this.body,[this.at,this.av],.24,5,this.pose,this.round.started!==null)
+   this.sync=sync.replace("聲音補計 ","近 4 秒聲音補計 ")
    for(const a of hits){
      if(a<=this.until||a>cut||a-this.last<.24)continue
      this.round.impact(a);this.last=a
@@ -344,7 +388,7 @@ async function loadPose(){
    return true
  }catch{
    loading=null
-   poseUI.textContent='骨架載入失敗，已使用 4.2 影音分析。請確認以 HTTPS 或 localhost 開啟完整資料夾。'
+   poseUI.textContent='骨架載入失敗，已使用無骨架影音分析。請確認以 HTTPS 或 localhost 開啟完整資料夾。'
    return false
  }
 }
@@ -354,10 +398,19 @@ function samplePose(series,t,image,x){
  try{
    stamp=Math.max(stamp+1,Math.round(performance.now()))
    const p=detector.detectForVideo(image,stamp).landmarks[0]
-   const good=p&&[11,12,23,24].every(i=>p[i].visibility>=.55)&&Math.abs((p[11].x+p[12].x)/2-x)<.23
+   const good=p&&[11,12,23,24].every(i=>p[i].visibility>=.55)
    if(good){
      const y=(p[11].y+p[12].y+2*p[23].y+2*p[24].y)/6
-     series.push([t,-320*y])
+     const span=Math.abs(p[23].y+p[24].y-p[11].y-p[12].y)/2
+     const foot=[27,28].every(i=>p[i].visibility>.55)&&span>.07?(p[27].y-p[28].y)/span:null
+     series.push([t,-320*y,foot])
+     if(span>.07&&[2,5].every(i=>p[i].visibility>.65)){
+       const ax=(p[2].x+p[5].x)/2, ay=(p[2].y+p[5].y)/2-span*.24
+       const prev=series.anchor
+       if(prev&&t-prev.t<.18&&Math.abs(prev.ax-ax)<.1&&Math.abs(prev.ay-ay)<.1)
+         series.fix=[t,ax,ay]
+       series.anchor={t,ax,ay}
+     }
    }
    if(!series.report||t-series.report>.4){
      series.report=t
@@ -367,6 +420,26 @@ function samplePose(series,t,image,x){
    series.failed=true
    poseUI.textContent='骨架執行中斷，繼續使用原有影音追蹤。'
  }
+}
+function recover(series,t,w,x,y){
+ const fix=series.fix
+ if(!fix||Math.abs(t-fix[0])>.08)return [x,y]
+ const ax=clamp(Math.round(fix[1]*w),6,w-7),ay=clamp(Math.round(fix[2]*320),6,313)
+ if(Math.hypot(x-ax,y-ay)<22)return [x,y]
+ series.resets=(series.resets||0)+1
+ return [ax,ay]
+}
+function alternate(samples){
+ let last=0,when=-1,beats=[]
+ for(const [t,,v] of samples){
+   if(v==null||Math.abs(v)<.20)continue
+   const side=Math.sign(v)
+   if(last!==side&&t-when>.16){
+     if(last&&t-when<.68)beats.push(t)
+     last=side;when=t
+   }
+ }
+ return beats
 }
 function jointPeaks(samples,gap,amp,offset){
  const t=samples.map(p=>p[0]),v=samples.map(p=>p[1])
@@ -382,14 +455,15 @@ root.append(document.getElementById('importView').content.cloneNode(true))
 'use strict';
 const $=id=>root.getElementById(id),v=$('vid'),n=id=>Number($(id).value),status=s=>$('msg').textContent=s
 let file,url,buf,seed,T=[],V=[],events=[],from,end,busy=false,run=0,kind,info='',ctx=$('plot').getContext('2d')
-let P=[],B=[],A=[],flags=[];
+let P=[],B=[],A=[],flags=[],beforePause=[],backup=new Set(),uncertain=[];
 function calc(){
 if(!T.length||busy)return
 if(kind==='f'){
  let m=adaptive(T,V,B,A,n('gap')/1000,n('amp'),P)
- events=m.hits;flags=m.check
- info='骨架峰值 '+m.joints.length+' 次 · '+m.sync+' · 影音交叉計數 · '+(T.length/(end-from)).toFixed(1)+' 幀／秒'+' · 頭部峰值 '+m.top.length+' 次 · 軀幹峰值 '+m.body.length+' 次'
- if(T.length/(end-from)<20)info+=' · 幀率偏低，請核對聲音模式'
+ const inside=t=>t>=0&&t<end-from
+ events=m.hits.filter(inside);flags=m.check.filter(inside);beforePause=m.pause;backup=m.fallback;uncertain=m.uncertain
+ info='重新定位 '+(P.resets||0)+' 次 · 骨架峰值 '+m.joints.length+' 次 · '+m.sync+' · 影音交叉計數 · '+(T.length/Math.max(.01,T.at(-1)+1/30)).toFixed(1)+' 幀／秒'+' · 頭部峰值 '+m.top.length+' 次 · 軀幹峰值 '+m.body.length+' 次'
+ if(T.length/Math.max(.01,T.at(-1)+1/30)<20)info+=' · 幀率偏低，請核對聲音模式'
  if(!m.audio.length)info+=' · 未偵測到繩聲，請改用影像模式'
  show();return
 }
@@ -412,7 +486,7 @@ function show(){
 
 $('review').hidden=kind!=='f'||!flags.length
 $('reviewCount').textContent=flags.length+' 個位置';$('flags').replaceChildren()
-for(let u of flags){let b=document.createElement('button');b.textContent=(from+u).toFixed(2)+' 秒'+(events.some(e=>Math.abs(e-u)<=.12)?'':'（已移除）');b.onclick=()=>seek(u);$('flags').append(b)}
+for(let u of flags){let b=document.createElement('button');b.textContent=(uncertain.includes(u)?'疑似絆繩 · ':'')+(beforePause.includes(u)?'停頓前 · ':'')+(backup.has(u)?'聲音補計 · ':'')+(from+u).toFixed(2)+' 秒'+(events.some(e=>Math.abs(e-u)<=.12)?'':uncertain.includes(u)?'（未計）':'（已移除）');b.onclick=()=>seek(u);$('flags').append(b)}
 let len=end-from
 $('count').textContent=events.length;$('rate').textContent=Math.round(60*events.length/len);$('secs').textContent=+len.toFixed(2)
 $('bars').replaceChildren()
@@ -474,7 +548,7 @@ v.pause();seed=[e.offsetX/v.clientWidth,e.offsetY/v.clientHeight];mark(...seed);
 function lock(on){usePose.disabled=on;busy=on;for(let id of ['settings','file','go'])$(id).disabled=on;$('stop').hidden=!on;v.controls=!on;v.style.pointerEvents=on?'none':'auto'
 if(!on){v.pause();v.muted=false;v.playbackRate=1;$('dot').hidden=true}}
 $('stop').onclick=()=>{run++;lock(false);clearData();status('已停止。')}
-function finish(){lock(false);calc();status((kind!=='a'&&T.length/(end-from)<20?'取樣低於 20 幀／秒，可能漏計。':'分析完成，可調整滑桿重新計數。')+(kind==='a'&&file.type.startsWith('video')&&!v.videoWidth?' 此瀏覽器無法顯示影像，回看請使用 H.264 MP4。':''));if(v.readyState)v.currentTime=from}
+function finish(){lock(false);calc();status((kind!=='a'&&T.length/Math.max(.01,T.at(-1)+1/30)<20?'取樣低於 20 幀／秒，可能漏計。':'分析完成，可調整滑桿重新計數。')+(kind==='a'&&file.type.startsWith('video')&&!v.videoWidth?' 此瀏覽器無法顯示影像，回看請使用 H.264 MP4。':''));if(v.readyState)v.currentTime=from}
 $('go').onclick=async()=>{
 let id=++run;v.onended=null;clearData();kind=$('mode').value;from=n('start');end=from+(n('dur')||Infinity)
 lock(true);v.pause()
@@ -492,28 +566,29 @@ info=n('lo')+'–'+n('hi')+' Hz'
 }else{
 if(!v.videoWidth)throw Error('無法讀取畫面，請改用聲音分析或 H.264 影片。');if(!seed||!v.requestVideoFrameCallback)throw Error('請使用新版瀏覽器開啟可播放影片，並先點選頭頂。')
 end=Math.min(end,v.duration);if(!(end>from))throw Error('起點超出影片。')
+const readEnd=kind==='f'?Math.min(v.duration,end+.8):end
 if(kind==='f'){
  await loadPose();if(id!==run)return;status('正在分析雙聲道繩聲…')
  let data=buf||await new OfflineAudioContext(1,1,24000).decodeAudioData(await file.arrayBuffer())
  if(id!==run)return
- buf=data;A=audioMix(data,from,end,4000,10000)
+ buf=data;A=audioMix(data,from,readEnd,4000,10000)
  if(!A[0].length)throw Error('這段沒有聲音，請改用影像分析。')
 }
 let state={},c=document.createElement('canvas'),h=c.height=320,w=c.width=Math.round(h*v.videoWidth/v.videoHeight),g=c.getContext('2d',{willReadFrequently:true}),x=w*seed[0],y=h*seed[1]
 if(Math.abs(v.currentTime-from)>.001){v.currentTime=from;if(v.seeking)await new Promise(resolve=>v.addEventListener('seeked',resolve,{once:true}));if(id!==run)return}v.muted=true;v.playbackRate=kind==="f"&&detector&&usePose.checked?.5:.8
-function done(){if(id!==run||!busy)return;if(!T.length){lock(false);return status('未收到影片畫面，請改用 H.264 MP4。')}info='影像追蹤 · '+(T.length/(end-from)).toFixed(1)+' 幀／秒';finish()}
+function done(){if(id!==run||!busy)return;if(!T.length){lock(false);return status('未收到影片畫面，請改用 H.264 MP4。')}info='影像追蹤 · '+(T.length/Math.max(.01,T.at(-1)+1/30)).toFixed(1)+' 幀／秒';finish()}
 v.onended=done;v.onerror=()=>{if(id===run&&busy){run++;lock(false);clearData();status('播放中斷，請改用聲音分析或 H.264 影片。')}}
 function frame(_,m){
 if(id!==run||!busy)return
 let t=m.mediaTime-from
-if(t>=end-from)return done()
+if(t>=readEnd-from)return done()
 if(t>=0&&t>(T.at(-1)??-1)){
 g.drawImage(v,0,0,w,h);let pixels=g.getImageData(0,0,w,h).data;[x,y]=track(pixels,w,h,x,y)
-if(kind==='f')samplePose(P,t,c,x/w)
+if(kind==='f'){samplePose(P,t,c,x/w);[x,y]=recover(P,t,w,x,y)}
 if(kind==='f')B.push(torso(pixels,w,h,x,y,state))
 if(P.length&&t>=1&&t<4&&T.length/t<21&&v.playbackRate>.32)v.playbackRate=.32
 T.push(t);V.push(-y);mark(x/w,y/h)
-if(T.length%5===1)status('追蹤中 '+Math.floor(100*t/(end-from))+'% · 請保持頁面開啟')}
+if(T.length%5===1)status('追蹤中 '+Math.floor(100*t/(readEnd-from))+'% · 請保持頁面開啟')}
 v.requestVideoFrameCallback(frame)}
 v.requestVideoFrameCallback(frame);await v.play()
 }
@@ -668,7 +743,14 @@ function finishCal(){
 }
 function end(note=null,finished=false){
  generation++;
- if(fusion)fusion.update(ctx.currentTime-origin)
+ if(fusion){
+   fusion.update(ctx.currentTime-origin)
+   if(finished){
+     const live=round.count
+     round.count=fusion.finalCount()
+     if(live!==round.count)note='時間到！全段複核 '+round.count+' 下（即時初估 '+live+' 下）。'
+   }
+ }
  closeCamera()
  const old=mode,c=ctx;mode="idle";pending=false;cancelAnimationFrame(raf);
  if(node)node.port.onmessage=null;
@@ -711,7 +793,7 @@ function selectTab(value){
  $('minus').hidden=$('plus').hidden=true
 }
 $('tabs').onclick=e=>{if(e.target.dataset.mode)selectTab(e.target.dataset.mode)}
-usePose.onchange=()=>{poseUI.textContent=usePose.checked?'下次影音分析時啟用骨架。':'已關閉，使用 4.2 影音分析。'}
+usePose.onchange=()=>{poseUI.textContent=usePose.checked?'下次影音分析時啟用骨架。':'已關閉，使用無骨架影音分析。'}
 function markLive(){
  target.hidden=false
  target.style.left=100*($('lens').value==='user'?1-point[0]/canvas.width:point[0]/canvas.width)+'%'
@@ -751,7 +833,7 @@ async function preview(ticket){
      samplePose(series,ctx.currentTime-origin-age,canvas,point[0]/w)
      if(performance.now()-before>55&&((series.slow=(series.slow||0)+1)>=8)&&!series.failed){
        series.failed=true
-       poseUI.textContent='骨架運算較慢，本輪改用 4.2 影音分析。'
+       poseUI.textContent='骨架運算較慢，本輪停用骨架，保留影音和聲音備援。'
      }
      point=fusion.frame(ctx.currentTime-origin-age,gfx.getImageData(0,0,w,320).data,w,320,...point)
      markLive()
