@@ -1,11 +1,11 @@
 # RopeLab 跳繩計數
 
-[6.0 網頁版](https://hunterkingfo.github.io/rope-sound-counter/) · [4.2 輕量版](https://hunterkingfo.github.io/rope-sound-counter/RopeLab4.2.html)
+[6.1 網頁版](https://hunterkingfo.github.io/rope-sound-counter/) · [4.2 輕量版](https://hunterkingfo.github.io/rope-sound-counter/RopeLab4.2.html)
 
 [操作說明](START.md) · [LINE 分享圖](RopeLab-quickstart.png) · [ChatGPT Sites](https://rope-sound-counter.ssspppmmm.chatgpt.site/)
 
-## RopeLab 6.0 跳繩計數
-依情境選擇模式，提供三步引導與分享功能。即時影音與匯入影片支援自動定位，無聲影片使用肩髖位移計數，匯入影片預設分析到結尾，優先顯示從首跳起算 60 秒的成績。
+## RopeLab 6.1 跳繩計數
+即時影音和即時聽音都有不限時間的自由跳，可暫停、繼續、結束，並累計跳躍時間、最長連跳與中斷次數。自由跳可中途切換鏡頭。依情境選擇模式，提供三步引導與分享功能。即時影音與匯入影片支援自動定位，無聲影片使用肩髖位移計數，匯入影片預設分析到結尾，優先顯示從首跳起算 60 秒的成績。
 
 將 index.html、rope-sw.js 和 pose/ 一起放進 GitHub Pages 的發布目錄，保留原始檔名和路徑。使用 HTTPS 站點。
 Mac 本機可在解壓目錄執行 python3 -m http.server 8000 --bind 127.0.0.1，再開 http://localhost:8000/ 。直接點開 HTML 可能無法載入骨架。

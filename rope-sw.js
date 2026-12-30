@@ -1,4 +1,4 @@
-const cacheName='ropelab-v6-1'
+const cacheName='ropelab-v6-1-freestyle'
 const base=self.registration.scope
 const assets=['','index.html','pose/lite.task','pose/vision_bundle.mjs','pose/wasm/vision_wasm_internal.js','pose/wasm/vision_wasm_internal.wasm','pose/wasm/vision_wasm_nosimd_internal.js','pose/wasm/vision_wasm_nosimd_internal.wasm'].map(p=>new URL(p,base).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(assets.slice(0,2)))))

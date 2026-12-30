@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f7f4"><title>RopeLab 6.0 · 跳繩計數</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f7f4"><title>RopeLab 6.1 · 跳繩計數</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#102522;color:#f2fbec;font:16px/1.5 system-ui,sans-serif}main{max-width:620px;margin:auto;padding:22px 16px 34px}.eyebrow{color:#b5e46a;font-weight:700;font-size:14px;letter-spacing:.12em}h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:8px 0 12px}h2{font-size:20px;margin:0 0 8px}p{margin:6px 0 14px;color:#c7d6c8}.card{background:#19332d;border:1px solid #33554a;border-radius:22px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{padding:12px;border-radius:15px;background:#122920}.metric strong{display:block;font-size:clamp(32px,9vw,56px);font-variant-numeric:tabular-nums;line-height:1.05;color:#cef28c}.metric span,small{font-size:14px;color:#c7d6c8}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}button{font:inherit;color:inherit;background:#24483d;border:1px solid #456b5a;border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer}button:disabled{opacity:.48;cursor:default}.active,.primary{background:#b9eb75;color:#122920;font-weight:750;border-color:#b9eb75}.primary{flex:1}.state{min-height:3em;margin-bottom:0}.meter{position:relative;background:#102522;border-radius:6px;height:13px;margin:9px 0}.meter div{height:100%;background:#93cb58;border-radius:6px;width:0}.meter i{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ffd499}input[type=range]{width:100%;accent-color:#b9eb75}.line{display:flex;justify-content:space-between;gap:8px}a{color:#b9eb75}.warning{color:#ffcf9f}footer{margin-top:18px;color:#c7d6c8;font-size:14px}button:focus-visible,input:focus-visible{outline:3px solid #ffd499;outline-offset:3px}[hidden]{display:none!important}
 .low-option{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:700;cursor:pointer}.low-option input{width:21px;height:21px;margin:0;accent-color:#b9eb75}.low-option:has(:disabled){opacity:.6;cursor:default}.meter-note{font-size:14px;margin-bottom:4px}.line{flex-wrap:wrap}
@@ -26,7 +26,7 @@ h1{font-size:27px;font-weight:800;margin:0 0 16px}h2{font-size:17px;margin:0}
 #steps li{counter-increment:steps;display:flex;gap:10px;align-items:baseline}#steps li:before{content:counter(steps);border-radius:50%;flex:none;background:#daece4;color:#14604e;font:bold 13px/22px system-ui;text-align:center;width:22px}
 .card,dialog{background:white;border:1px solid #dce6e1;border-radius:20px;box-shadow:0 4px 12px #123e3606;padding:16px;color:inherit}
 #lens{appearance:none;height:44px;font-family:Arial,"Noto Sans CJK TC",sans-serif;line-height:1.4;padding:0 26px 0 12px;font-size:15px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23103e36' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center}
-#times{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 16px}#times button{padding:6px 1px;font-size:15px}#times .active{background:#133f37;border-color:#133f37;color:white}
+#times{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 0 16px}#times button{padding:6px 1px;font-size:15px}#times .active{background:#133f37;border-color:#133f37;color:white}
 .grid{background:#103e36;border-radius:16px;gap:0;text-align:center;padding:17px 0;margin:10px 0 14px}
 .metric{padding:0;background:none;border-radius:0}.metric+.metric{border-left:1px solid #ffffff35}.metric span{color:#d1e7de;font-size:14px}.metric strong{font:750 clamp(36px,11vw,50px)/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums;color:white;letter-spacing:-1.5px}#count{color:#d1fc74}
 .primary,#stop{min-height:52px;font-weight:750;border:0;font-size:17px;padding:8px}
@@ -43,6 +43,10 @@ dialog h2{font-size:21px}dialog h3{font-size:16px;margin:14px 0 4px}dialog p{mar
 textarea{width:100%;font:inherit;color:inherit;border:1px solid #c2d5cd;padding:10px;border-radius:12px;resize:vertical}
 button:focus-visible,summary:focus-visible{outline:3px solid #008f82;outline-offset:2px}
 @media(max-width:365px){main{padding:14px 10px}.card{padding:12px}header button{padding:5px 7px}#steps{font-size:14px}.brand{font-size:19px}#tabs button{font-size:15px}}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}#stats span{padding:10px;background:#eff6f2;border-radius:10px}#stats b{display:block;font:bold 22px/1.3 Arial}#freeline{font-size:14px}
+#timer{font-size:clamp(28px,9vw,46px)}#pause,#flip{padding:8px;flex:auto}#stop{min-width:66px}#times button[aria-pressed=true]{box-shadow:0 0 0 2px #c1f666}
+#cameras{display:flex;gap:4px}#cameras button{padding:6px 9px;font-size:14px}#cameras button[aria-pressed=true]{color:#fff;background:#103e36}
+.busy:has(#pause:not([hidden])) header,.busy:has(#pause:not([hidden])) h1{display:none}
 </style></head><body><main>
 <header><div class="brand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M4 6v5c0 14 16 14 16 0V6M2 3l4 6M22 3l-4 6"/><circle cx="12" cy="6" r="2"/><path d="M12 10v4m-4-3 4 2 4-2m-7 6 3-3 3 3"/></svg>RopeLab</div><div><button id="help">使用說明</button><button id="share"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M8 8l4-4 4 4m-4-4v11M6 11H4v10h16V11h-2"/></svg>分享</button></div></header>
 <h1>跳繩計數</h1>
@@ -51,13 +55,14 @@ button:focus-visible,summary:focus-visible{outline:3px solid #008f82;outline-off
 
 <div id="offline" hidden></div>
 <div id="live">
-<section class="card"><div class="heading"><h2>練習時間</h2><select aria-label="鏡頭" id="lens"><option value="environment">後鏡頭</option><option value="user">前鏡頭</option></select></div><div class="row" id="times" aria-label="時間"><button class="active" data-seconds="60" aria-pressed="true">1 分鐘</button><button data-seconds="180" aria-pressed="false">3 分鐘</button><button data-seconds="300" aria-pressed="false">5 分鐘</button></div>
+<section class="card"><div class="heading"><h2>練習時間</h2><div id="cameras"><button data-face="user" aria-pressed="false">前鏡頭</button><button data-face="environment" aria-pressed="true">後鏡頭</button></div><select hidden aria-label="鏡頭" id="lens"><option value="environment">後鏡頭</option><option value="user">前鏡頭</option></select></div><div class="row" id="times" aria-label="時間"><button class="active" data-seconds="60" aria-pressed="true">1 分鐘</button><button data-seconds="180" aria-pressed="false">3 分鐘</button><button data-seconds="300" aria-pressed="false">5 分鐘</button><button data-seconds="Infinity" aria-pressed="false">自由跳</button></div><p id="freeline" hidden>不限時間，休息後連跳 3 下接著累計。按暫停可停表，請勿鎖屏或切換分頁。</p>
 <div id="setup">
 
 <div id="stageLive"><video id="camera" muted playsinline hidden aria-label="點一下畫面中的頭頂"></video><i id="target" hidden></i></div>
 </div>
-<div class="grid"><div class="metric"><span>剩餘時間</span><strong id="timer">1:00</strong></div><div class="metric"><span>估計次數</span><strong id="count">0</strong></div></div>
-<p class="state" id="runstate" role="status"></p><div class="row"><button id="ready" class="primary">準備</button><button id="stop" disabled>停止</button><button id="minus" hidden aria-label="減一次">−1</button><button id="plus" hidden aria-label="加一次">＋1</button></div><small id="quality"></small></section>
+<div class="grid"><div class="metric"><span id="timeName">剩餘時間</span><strong id="timer">1:00</strong></div><div class="metric"><span>估計次數</span><strong id="count">0</strong></div></div>
+<div id="stats" hidden><span>跳躍時間（估）<b id="activeTime">0:00</b></span><span>平均下／分<b id="pace">—</b></span><span>最長連跳<b id="best">0</b></span><span>中斷次數<b id="breaks">0</b></span></div>
+<p class="state" id="runstate" role="status"></p><div class="row"><button id="ready" class="primary">準備</button><button id="pause" hidden>暫停</button><button id="flip" hidden>切換鏡頭</button><button id="stop" disabled>停止</button><button id="minus" hidden aria-label="減一次">−1</button><button id="plus" hidden aria-label="加一次">＋1</button></div><small id="quality"></small></section>
 <details id="tuning" class="card"><summary>需要調整？試跳與靈敏度設定</summary><label class="low-option"><input type="checkbox" id="auto" checked>自動調整門檻</label><small>依最近約 1.6 秒的音量調整。需要固定門檻時可關閉或套用校正。</small>
 <div class="line"><label for="sensitivity">靈敏度 <strong id="sv">40</strong>／100</label><small id="db"></small></div><input id="sensitivity" type="range" min="0" max="100" value="40"><div class="meter" role="presentation"><div id="peak"></div><i id="marker"></i></div><p class="meter-note">數字越低越不敏感。綠條是音量，黃線是目前門檻。</p>
 <label class="low-option"><input id="extraLow" type="checkbox" aria-describedby="lowInfo">更低靈敏度</label>
@@ -65,12 +70,12 @@ button:focus-visible,summary:focus-visible{outline:3px solid #008f82;outline-off
 <div class="row"><button id="test">自由試跳</button><button id="cal">引導校正</button><button id="apply" hidden>套用建議</button></div><p class="state" id="teststate" role="status">先試跳 20 下，比對人工數和頁面數。</p><small>自由試跳不計時，改變設定會重新計數。引導校正先聽環境，再請你跳 10 下。</small></details>
 </div>
 <details class="card" id="posePanel"><summary>進階設定與追蹤狀態</summary><label><input id="poseEnable" type="checkbox" checked> AI 自動定位與骨架計數</label><p id="poseState" role="status">跑步跳與雙腳跳均可用。限單人，請讓雙腳入鏡。請讓肩膀和髖部入鏡，無法自動定位時再點頭頂。裝置較慢時可關閉。</p></details>
-<footer>影音留在裝置上，不會上傳。計數結果僅供練習。<br>RopeLab 6.0　·　<a href="./RopeLab4.2.html">切換 4.2 輕量版</a></footer>
+<footer>影音留在裝置上，不會上傳。計數結果僅供練習。<br>RopeLab 6.1　·　<a href="./RopeLab4.2.html">切換 4.2 輕量版</a></footer>
 <dialog id="manual" aria-labelledby="helpTitle">
 <div class="heading"><h2 id="helpTitle">第一次用 RopeLab</h2><form method="dialog"><button>關閉</button></form></div>
 <h3>手機固定好，選「即時影音」</h3><p>手機固定在繩圈外，畫面中只留一人，頭頂和雙腳都要看得到。開啟相機和麥克風，等黃圈自動定位再跳。找不到人時可手動點頭頂。黃圈跟丟時再點一次。</p>
 <h3>自己跳，選「即時聽音」</h3><p>找安靜的地方，讓手機聽得到繩子拍地聲。允許麥克風後就可以跳。若常常多算，可展開試跳設定，先試 20 下。</p>
-<h3>什麼時候開始計時？</h3><p>即時模式連續偵測到 3 下後，會從第 1 下起算。中途停跳不會停表。請保持螢幕開啟，別切換分頁或模式。結束後可用 −1、＋1 修正。</p>
+<h3>想一直跳？選「自由跳」</h3><p>即時影音和即時聽音都能用。連跳 3 下後從第 1 下正向計時，停下來休息不清零。間隔超過 1.4 秒再跳算一次中斷，主動暫停不算。跳躍時間估算各段首末跳之間的時間，平均速度依各段跳躍間隔計算。手動加減只修正總數。按暫停可關閉收音和相機，繼續後再連跳 3 下。按結束完成練習。</p><h3>怎麼切換鏡頭？</h3><p>開始前可直接選前後鏡頭。自由跳途中切換會暫停並重新定位，保留成績。限時模式請在起跳前切換。</p><h3>什麼時候開始計時？</h3><p>即時模式連續偵測到 3 下後，會從第 1 下起算。中途停跳不會停表。請保持螢幕開啟，別切換分頁或模式。結束後可用 −1、＋1 修正。</p>
 <h3>錄好了，選「匯入影片」</h3><p>建議錄 65～70 秒，先讓人全身入鏡，從第一下起至少錄滿 60 秒。選檔後直接按「開始分析」。比較一分鐘成績時請看「首跳起 60 秒」。無聲影片會自動改用影像分析。</p>
 <h3>在 LINE 裡打不開相機？</h3><p>複製連結到 Chrome 或 Safari，檢查網站權限。也可以用手機先錄好再匯入。卡繩時請回看影片確認是否過繩。</p>
 <form method="dialog"><button class="primary">知道了</button></form></dialog>
@@ -152,7 +157,7 @@ class Round {
       if (gap <= Math.min(MAX_BEAT, this.period * 1.5) + EPS) {
         this.period += 0.35 * (gap - this.period);
         this.last = t;
-        this.count++;
+        this.count++;this.onHit?.(t);
         return;
       }
       // Lost cadence: confirm the next run, never infer jumps across the gap.
@@ -170,7 +175,7 @@ class Round {
     }
     this.started ??= a;
     this.period = (c - a) / 2;
-    this.count += 3;
+    this.count += 3;if(this.onHit)for(const hit of this.pending)this.onHit(hit);
     this.pending = [];
   }
   remaining(t) {
@@ -366,7 +371,7 @@ t.push(i/24000);d.push(10*Math.log10(1e-12+s/240))}
 return [t,d]
 }
 class Fusion {
- constructor(round){this.history={t:[],h:[],b:[],a:[],v:[],p:[]};this.round=round;this.pose=[];this.t=[];this.head=[];this.body=[];this.at=[];this.av=[];this.last=-Infinity;this.until=-Infinity;this.next=0;this.state={}}
+ constructor(round){this.history=round.seconds===Infinity?null:{t:[],h:[],b:[],a:[],v:[],p:[]};this.round=round;this.pose=[];this.t=[];this.head=[];this.body=[];this.at=[];this.av=[];this.last=-Infinity;this.until=-Infinity;this.next=0;this.state={}}
  frame(t,a,w,h,x,y){
    if(t<0||t<=this.t.at(-1))return [x,y]
    const [cx,cy]=recover(this.pose,t,w,...track(a,w,h,x,y))
@@ -719,23 +724,68 @@ function changeSensitivity(){
  }catch{}
 }
 auto.onchange=$("sensitivity").oninput=$("extraLow").onchange=changeSensitivity;
+let paused=false,freeStats,carry=0,storedTime=0
+function free(){return seconds===Infinity}
+function resetFree(){
+ carry=storedTime=0
+ freeStats={active:0,intervals:0,best:0,breaks:0,streak:0,last:null}
+ $('stats').hidden=$('freeline').hidden=!free()
+ $('timeName').textContent=free()?'累計時間':'剩餘時間'
+ $('timer').textContent=free()?'0:00':fmt(seconds)
+ $('count').textContent='0'
+ $('plus').hidden=$('minus').hidden=true
+ $('runstate').textContent=''
+ drawStats()
+}
+function drawStats(){
+ const f=freeStats
+ $('activeTime').textContent=fmt(Math.floor(f.active))
+ $('pace').textContent=f.active?Math.round(60*f.intervals/f.active):'—'
+ $('best').textContent=f.best
+ $('breaks').textContent=f.breaks
+}
+function accepted(t){
+ const f=freeStats
+ if(f.last===null||t-f.last>MAX_BEAT+EPS){
+  if(f.last!==null)f.breaks++
+  f.streak=0
+ }else{f.active+=t-f.last;f.intervals++}
+ f.last=t;f.best=Math.max(f.best,++f.streak)
+ drawStats()
+}
+function elapsedFree(){
+ if(!ctx||!round||round.started===null)return storedTime
+ return storedTime+Math.max(0,ctx.currentTime-(fusion?origin:0)-round.started)
+}
+function setLens(face){
+ $('lens').value=face
+ for(const b of $('cameras').children)b.setAttribute('aria-pressed',String(b.dataset.face===face))
+}
+$('cameras').onclick=e=>{if(!pending&&mode==='idle'&&e.target.dataset.face)setLens(e.target.dataset.face)}
 function during(on){
  document.querySelector('main').classList.toggle('busy',on)
  for(const b of document.querySelectorAll('#share,#help,#tabs button'))b.disabled=on
 }
 function controls(){
- const busy=mode!=="idle"||pending;
+ const busy=mode!=="idle"||pending||paused;
  during(busy);usePose.disabled=busy;$("lens").disabled=busy
  for(const b of $("tabs").children)b.disabled=busy
  for(const b of $("times").querySelectorAll("button"))b.disabled=busy;
  for(const id of ["ready","test","cal"])$(id).disabled=busy;
- $("stop").disabled=mode==="idle"&&!pending;
+ $("stop").disabled=mode==="idle"&&!pending&&!paused;
+ $("pause").hidden=pending||(!paused&&!(free()&&mode==="round"))
+ $("pause").textContent=paused?"繼續":"暫停"
+ $("stop").textContent=free()&&(mode==="round"||paused)?"結束":"停止"
+ $("flip").hidden=(!paused&&mode!=="round")||$('setup').hidden||pending
+ $("flip").textContent=paused?($('lens').value==='user'?'改用後鏡頭':'改用前鏡頭'):'切換鏡頭'
+ $("freeline").hidden=!free()||busy
+
  auto.disabled=pending||mode==="quiet"||mode==="calibrate"||mode==="round";
  $("extraLow").disabled=$("sensitivity").disabled=auto.checked||auto.disabled;
 }
 $("times").onclick=e=>{
  const b=e.target.closest("[data-seconds]");if(!b||mode!=="idle"||pending)return;
- seconds=+b.dataset.seconds;$("timer").textContent=fmt(seconds);
+ seconds=+b.dataset.seconds;resetFree();
  for(const x of $("times").querySelectorAll("button")){x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b)}
 };
 async function lock(){
@@ -743,7 +793,7 @@ async function lock(){
  try{const token=await navigator.wakeLock?.request("screen");
  if(owner===ctx)wake=token;else await token?.release()}catch{}
 }
-async function start(which){
+async function start(which,resuming=false){
  const both=tab==="fusion";
  if(pending||mode!=="idle")return;
  const ticket=++generation;pending=true;controls();$("apply").hidden=true;
@@ -753,13 +803,23 @@ async function start(which){
    if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext)throw new Error("請使用 HTTPS 網頁，並在 Android Chrome 裡打開。");
    ctx=new AudioContext();await ctx.resume();if(ticket!==generation)return;
    if(document.hidden)throw Error("請將頁面留在前景");
-   const incoming=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:both?{facingMode:{ideal:$("lens").value},frameRate:{ideal:30},width:{ideal:640},height:{ideal:480}}:false});
+   const constraints={audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:both?{facingMode:{ideal:$("lens").value},frameRate:{ideal:30},width:{ideal:640},height:{ideal:480}}:false};
+   if(both&&navigator.mediaDevices.getSupportedConstraints?.().facingMode)constraints.video.facingMode={exact:$("lens").value}
+   let incoming
+   try{incoming=await navigator.mediaDevices.getUserMedia(constraints)}
+   catch(err){
+    if(!both||err.name!=='OverconstrainedError'||ticket!==generation)throw err
+    constraints.video.facingMode={ideal:$("lens").value}
+    incoming=await navigator.mediaDevices.getUserMedia(constraints)
+   }
    if(ticket!==generation||document.hidden){
      incoming.getTracks().forEach(tr=>tr.stop())
      if(ticket===generation)end('已取消。')
      return
    }
    stream=incoming
+   const actual=stream.getVideoTracks()[0]?.getSettings().facingMode
+   if(both&&actual&&actual!==$('lens').value)throw Error('找不到所選鏡頭，請改選另一個鏡頭。')
    const moduleURL=URL.createObjectURL(new Blob([WORKLET],{type:"text/javascript"}))
    try{await ctx.audioWorklet.addModule(moduleURL)}finally{URL.revokeObjectURL(moduleURL)}
    if(ticket!==generation)return
@@ -771,7 +831,7 @@ async function start(which){
    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=10000;lp.Q.value=-3.0103;
    node=new AudioWorkletNode(ctx,both?"fusion-meter":"impact-meter");const mute=ctx.createGain();mute.gain.value=0;mic.connect(hp).connect(lp).connect(node).connect(mute).connect(ctx.destination);
    mode=which;gate=new PeakGate(auto.checked);base=ctx.currentTime;displayPeak=-100;pending=false;showThreshold();
-   if(which==="round"){round=new Round(seconds);$("timer").textContent=fmt(seconds);$("count").textContent=0;$("minus").hidden=$("plus").hidden=true;status.textContent=both?(detector&&usePose.checked?'等待黃圈自動定位，或點一下畫面中的頭頂。':'請點畫面中的頭頂，看到黃圈再跳。'):"正在等第一下繩聲。連跳三下確認節奏後，從第一下開始算。";}
+   if(which==="round"){if(!resuming)resetFree();paused=false;round=new Round(seconds);if(free())round.onHit=accepted;$("count").textContent=carry;$("minus").hidden=$("plus").hidden=true;status.textContent=both?(detector&&usePose.checked?'等待黃圈自動定位，或點一下畫面中的頭頂。':'請點畫面中的頭頂，看到黃圈再跳。'):"正在等第一下繩聲。連跳三下確認節奏後，從第一下開始算。";}
    if(which==="test")resetTest();
    if(which==="quiet"){samples=[];jumps=[];status.textContent="環境取樣 3 秒：現在先不要跳，也先不要說話。"}
    const active=node;node.port.onmessage=e=>{if(node===active)hear(e.data)};
@@ -800,7 +860,7 @@ function hear({clock:t,db}){
  if(!hit)return;
  round.impact(gate.last);
  if(mode==="test"&&round.started!==null)$("teststate").textContent="試跳計數："+round.count+"。調整靈敏度會重新計數。";
- if(mode==="round"){$("count").textContent=round.count;if(round.started!==null)$("runstate").textContent="計時中。停跳時時間繼續，恢復節奏後再計數。"}
+ if(mode==="round"){$("count").textContent=carry+round.count;if(round.started!==null)$("runstate").textContent="計時中。停跳時時間繼續，恢復節奏後再計數。"}
 }
 function tick(){
  if(mode==="idle")return;
@@ -820,6 +880,11 @@ function tick(){
      if(!fusion.drawAt||t-fusion.drawAt>.08){refreshFusion();fusion.drawAt=t}
    }
    const elapsed=fusion?t-origin:t
+   if(!free()&&round.started!==null)$('flip').hidden=true
+   if(free()){
+     $('timer').textContent=fmt(Math.floor(elapsedFree()))
+     raf=requestAnimationFrame(tick);return
+   }
    const left=round.remaining(elapsed);$("timer").textContent=fmt(left);
    if(round.started!==null&&elapsed>=round.started+seconds+(fusion ? .65 : .18)){end(null,true);return}
  }
@@ -831,7 +896,7 @@ function finishCal(){
  proposal=got.sensitivity;$("apply").hidden=false;
  $("teststate").textContent="建議 "+proposal+"／100（"+thresholdFor(proposal).toFixed(1)+" dBFS），環境與較弱繩聲相差約 "+got.gap.toFixed(0)+" dB。套用後改用手動門檻。";
 }
-function end(note=null,finished=false){
+function end(note=null,finished=false,hold=false){
  generation++;
  if(fusion){
    fusion.update(ctx.currentTime-origin)
@@ -843,6 +908,12 @@ function end(note=null,finished=false){
      else if(live!==round.count)note='時間到！全段複核 '+round.count+' 下（即時初估 '+live+' 下）。'
    }
  }
+ if(mode==='round'&&free()){
+   storedTime=elapsedFree()
+   $('timer').textContent=fmt(Math.floor(storedTime))
+   round.count+=carry
+   if(hold){carry=round.count;paused=true;freeStats.last=null;freeStats.streak=0}
+ }
  closeCamera()
  const old=mode,c=ctx;mode="idle";pending=false;cancelAnimationFrame(raf);
  if(node)node.port.onmessage=null;
@@ -851,8 +922,8 @@ function end(note=null,finished=false){
  $("peak").style.width="0%";
  if(old==="idle")$("runstate").textContent="已取消啟動。";
  if(old==="round"){
-   count=round.count;$("count").textContent=count;$("minus").hidden=$("plus").hidden=false;
-   $("runstate").textContent=note||(finished?"時間到！估計跳了 "+count+" 下。":round.started===null?"已停止，未偵測到連續繩聲。":"已停止，估計跳了 "+count+" 下。");
+   count=round.count;$("count").textContent=count;$("minus").hidden=$("plus").hidden=hold;
+   $("runstate").textContent=note||(finished?"時間到！估計跳了 "+count+" 下。":!count&&round.started===null?"已停止，未偵測到連續繩聲。":"已停止，估計跳了 "+count+" 下。");
  }
  if(old==="test")$("teststate").textContent=note||("試跳結束：計到 "+round.count+" 下。");
  if((old==="quiet"||old==="calibrate")&&note)$("teststate").textContent=note;
@@ -862,7 +933,29 @@ function end(note=null,finished=false){
  ctx=null;node=null;mic=null;controls();
 }
 $("ready").onclick=()=>void start("round");$("test").onclick=()=>void start("test");$("cal").onclick=()=>void start("quiet");
-$("stop").onclick=()=>mode==="calibrate"?finishCal():end(mode==="quiet"?"已取消校正。":null);
+$('pause').onclick=()=>{
+ if(paused)void start('round',true)
+ else if(mode==='round'&&free())end('已暫停，按繼續接著跳。',false,true)
+}
+$('flip').onclick=()=>{
+ if(paused&&!pending){
+   setLens($('lens').value==='user'?'environment':'user')
+   controls();$('runstate').textContent='已改選'+($('lens').value==='user'?'前鏡頭':'後鏡頭')+'，按繼續重新定位。';return
+ }
+ if(mode!=='round'||tab!=='fusion'||(!free()&&round.started!==null))return
+ const keep=free()
+ end(null,false,keep)
+ setLens($('lens').value==='user'?'environment':'user')
+ void start('round',keep)
+}
+$("stop").onclick=()=>{
+ if(paused&&!pending){
+   paused=false;controls();$('minus').hidden=$('plus').hidden=false
+   $('runstate').textContent='自由跳結束，共 '+count+' 下。';return
+ }
+ if(mode==="calibrate")finishCal()
+ else end(mode==="quiet"?"已取消校正。":null)
+}
 $("apply").onclick=()=>{auto.checked=false;$("extraLow").checked=false;$("sensitivity").value=proposal;changeSensitivity();$("apply").hidden=true;$("teststate").textContent="已套用手動門檻。再自由試跳 20 下，比對頁面與人工點數。";};
 for(const [id,delta] of [["plus",1],["minus",-1]])$(id).onclick=()=>{$("count").textContent=count=Math.max(0,count+delta);$("runstate").textContent="已手動修正為 "+count+" 下。"};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&(pending||mode!=="idle"))end("頁面離開前景，已停止收音。")});
@@ -879,7 +972,7 @@ function selectTab(value){
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.mode===tab))
  $('live').hidden=tab==='file';$('offline').hidden=tab!=='file'
  $('setup').hidden=tab!=='fusion';$('tuning').hidden=tab!=='audio'
- $('lens').hidden=tab!=='fusion'
+ $('cameras').hidden=tab!=='fusion'
  $('ready').textContent=tab==='fusion'?'開啟相機與麥克風':'開啟麥克風'
  const steps={
  fusion:['把手機固定在繩圈外，讓一人全身入鏡。','允許相機和麥克風，等黃圈自動定位。','連跳 3 下，系統會從第 1 下開始計時。'],
@@ -887,7 +980,7 @@ function selectTab(value){
  file:['選擇全身入鏡的影片，無聲也可以。','按「開始分析」，自動定位跳繩者。','保持網頁開啟，完成後看「首跳起 60 秒」。']}
  $('steps').replaceChildren(...steps[value].map(t=>{const li=document.createElement('li');li.textContent=t;return li}))
  $('runstate').textContent='';$('runstate').classList.remove('warning')
- $('timer').textContent=fmt(seconds);$('count').textContent='0'
+ resetFree()
  $('minus').hidden=$('plus').hidden=true
 }
 $('tabs').onclick=e=>{if(e.target.dataset.mode)selectTab(e.target.dataset.mode)}
@@ -965,8 +1058,8 @@ function closeCamera(){
 }
 function refreshFusion(){
  const prev=$('count').textContent
- $('count').textContent=String(Math.max(0,round.count+(fusion.adjustment||0)))
- if(round.started!==null&&prev!==$('count').textContent)$('runstate').textContent='計時中，定期複核次數。黃圈偏移可再點頭頂。'
+ $('count').textContent=String(carry+Math.max(0,round.count+(fusion.adjustment||0)))
+ if(round.started!==null&&prev!==$('count').textContent)$('runstate').textContent=free()?'自由跳累計中，休息後可以接著跳。':'計時中，定期複核次數。黃圈偏移可再點頭頂。'
  const fps=fusion.t.length>1?(fusion.t.length-1)/(fusion.t.at(-1)-fusion.t[0]):0
  $('quality').textContent=Math.round(fps)+' fps · '+(fps<18?'影格偏少，請增加照明':'正在比對繩聲和動作')+(fusion.sync?' · '+fusion.sync:'')
 }
